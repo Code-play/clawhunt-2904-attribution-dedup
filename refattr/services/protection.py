@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 
 from ..enums import ExtensionError, ReportStatus
 from ..errors import ExtensionRefused, NotFound
-from ..models import ProtectionExtension, ProspectKey, Report, RuleVersion
+from ..models import ProspectKey, ProtectionExtension, Report, RuleVersion
 
 
 @dataclass(frozen=True)

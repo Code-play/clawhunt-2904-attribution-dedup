@@ -91,6 +91,7 @@ class RuleVersionCreate(BaseModel):
     protection_days: int = Field(gt=0, le=3650)
     extension_days: int = Field(gt=0, le=365)
     effective_from: datetime
+    reward_rule_ref: str | None = Field(default=None, max_length=64)
 
 
 class RuleVersionView(BaseModel):
@@ -99,3 +100,4 @@ class RuleVersionView(BaseModel):
     protection_days: int
     extension_days: int
     effective_from: datetime
+    reward_rule_ref: str | None = None

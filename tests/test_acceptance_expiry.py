@@ -10,7 +10,7 @@ import uuid
 from datetime import timedelta
 
 import pytest
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.orm import Session
 
 from refattr.config import Settings
 from refattr.models import ProspectKey, Report
@@ -163,6 +163,7 @@ def test_locked_rule_version_drives_the_window(
         protection_days=30,
         extension_days=45,
         effective_from=t0 + timedelta(days=1),
+        reward_rule_ref="reward-rules.v3",
     )
     session.commit()
 
@@ -173,6 +174,12 @@ def test_locked_rule_version_drives_the_window(
     )
     assert second_decision.rule_version_no == 2
     assert second_report.protection_until == t1 + timedelta(days=30)
+    # The accepted report points at the published reward-rule version it was
+    # decided against ("与公开奖励规则一致").
+    from refattr.models import RuleVersion
+
+    locked = session.get(RuleVersion, second_report.rule_version_id)
+    assert locked is not None and locked.reward_rule_ref == "reward-rules.v3"
 
     extension = extend_protection(
         session,

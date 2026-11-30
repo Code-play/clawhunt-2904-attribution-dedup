@@ -3,11 +3,6 @@
 from __future__ import annotations
 
 import uuid
-from datetime import timedelta
-
-from refattr.config import Settings
-
-from .support import make_filer, make_report
 
 
 def _create_filer(client, name="杭州接口渠道", uscc=None, status=None):

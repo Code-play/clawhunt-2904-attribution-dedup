@@ -1,11 +1,15 @@
-"""Domain errors translated to HTTP status codes by the API layer."""
+"""Domain errors translated to HTTP status codes by the API layer.
+
+The attribution service itself returns decisions (it must persist them), so only
+the refusals that abort a request without a decision use exceptions: extension
+refusals and a missing report.
+"""
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from datetime import datetime
+from dataclasses import dataclass
 
-from .enums import ExtensionError, InvalidReason, ReasonCode
+from .enums import ExtensionError
 
 
 class DomainError(Exception):
@@ -18,44 +22,6 @@ class DomainError(Exception):
         super().__init__(message or self.code)
         self.message = message
         self.detail = detail
-
-
-@dataclass
-class DuplicateRejection(DomainError):
-    """A duplicate filing.
-
-    HTTP 409, and deliberately only carries the first filing *time*: the first
-    filer's identity must not appear in a duplicate response.
-    """
-
-    first_reported_at: datetime | None = None
-    http_status = 409
-    code = ReasonCode.REJECTED_DUPLICATE.value
-    message: str = "This enterprise already has an active first filing."
-    detail: dict = field(default_factory=dict)
-
-    def __post_init__(self) -> None:
-        Exception.__init__(self, self.message)
-
-
-@dataclass
-class InvalidRejection(DomainError):
-    """A filing refused by the basic validation rules (HTTP 422)."""
-
-    reason: InvalidReason = InvalidReason.INCOMPLETE_INFO
-    http_status = 422
-    code = ReasonCode.REJECTED_INVALID.value
-    message: str = "The filing does not satisfy the basic validation rules."
-    detail: dict = field(default_factory=dict)
-
-    def __post_init__(self) -> None:
-        Exception.__init__(self, self.message)
-
-
-class ExistingCustomerRejection(DomainError):
-    http_status = 422
-    code = ReasonCode.REJECTED_EXISTING_CUSTOMER.value
-    message = "The enterprise is already a member, a recent churned member or an active lead."
 
 
 @dataclass

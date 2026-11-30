@@ -129,7 +129,7 @@ without a locked version and window raises, and a key with an unknown
 
 ```
 $ pytest
-39 passed in 12.60s
+39 passed in 14.77s
 ```
 
 Breakdown: concurrency 3, expiry 4, rejections 4, privacy 2, counterexamples 11,
@@ -149,11 +149,11 @@ $ python -m refattr.tasks.expire_protection --now 2026-12-01T00:00:00Z
 
 ```
 $ python examples/http_demo.py
-first decide : 200 {"report_id": "a4f3a170-b65a-4acb-8575-acaffc70a110", "status": "accepted", "reason_code": null, "reason": null, "first_reported_at": "2026-12-01T09:00:00Z", "protection_until": "2027-03-01T09:00:00Z", "rule_version_no": 1}
+first decide : 200 {"report_id": "80d84423-faa4-4021-bad4-00a2225f868a", "status": "accepted", "reason_code": null, "reason": null, "first_reported_at": "2026-12-01T09:00:00Z", "protection_until": "2027-03-01T09:00:00Z", "rule_version_no": 1}
 duplicate    : 409 {"error": "rejected_duplicate", "message": "This enterprise already has an active first filing.", "first_reported_at": "2026-12-01T09:00:00+00:00"}
-extension    : 200 {"report_id": "a4f3a170-b65a-4acb-8575-acaffc70a110", "protection_until": "2027-03-31T09:00:00Z", "extension_count": 1, "days": 30}
-expiry task  : 200 {"expired": 1, "released_keys": 3, "expired_report_ids": ["a4f3a170-b65a-4acb-8575-acaffc70a110"]}
-after expiry : 200 {"report_id": "4ab90ed2-288e-4ec7-bf00-78d2e4b1b055", "status": "accepted", "reason_code": null, "reason": null, "first_reported_at": "2027-04-01T09:00:00Z", "protection_until": "2027-06-30T09:00:00Z", "rule_version_no": 1}
+extension    : 200 {"report_id": "80d84423-faa4-4021-bad4-00a2225f868a", "protection_until": "2027-03-31T09:00:00Z", "extension_count": 1, "days": 30}
+expiry task  : 200 {"expired": 1, "released_keys": 3, "expired_report_ids": ["80d84423-faa4-4021-bad4-00a2225f868a"]}
+after expiry : 200 {"report_id": "ca96bec7-3b55-47c6-a253-88e0bb14004e", "status": "accepted", "reason_code": null, "reason": null, "first_reported_at": "2027-04-01T09:00:00Z", "protection_until": "2027-06-30T09:00:00Z", "rule_version_no": 1}
 ```
 
 ### 6. Boundary cases (11 passing tests)

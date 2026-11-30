@@ -68,6 +68,7 @@ def add_rule_version(
     effective_from: datetime,
     created_by: uuid.UUID | None = None,
     retire_previous: bool = True,
+    reward_rule_ref: str | None = None,
 ) -> RuleVersion:
     """Publish a new rule version (admin use, also used by tests)."""
     last = (
@@ -90,6 +91,7 @@ def add_rule_version(
         extension_days=extension_days,
         effective_from=effective_from,
         created_by=created_by,
+        reward_rule_ref=reward_rule_ref,
     )
     session.add(version)
     session.flush()

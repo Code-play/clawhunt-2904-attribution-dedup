@@ -64,6 +64,10 @@ class RuleVersion(Base, TimestampMixin):
     extension_days: Mapped[int] = mapped_column(Integer, nullable=False, default=30)
     effective_from: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     retired_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Reference to the published reward-rule version this attribution version is
+    # aligned with ("与公开奖励规则一致"). Filled by the operator when publishing;
+    # the decision itself only depends on the version number and the day counts.
+    reward_rule_ref: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
     __table_args__ = (
         UniqueConstraint("org_id", "version_no", name="uq_ref_rule_version_org_id_version_no"),

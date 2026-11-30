@@ -9,7 +9,6 @@ the connected database. Exit code 0 means every expected object is present.
 from __future__ import annotations
 
 import json
-import os
 import sys
 
 from sqlalchemy import text

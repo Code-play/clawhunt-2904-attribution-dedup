@@ -5,13 +5,12 @@ from __future__ import annotations
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.responses import JSONResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..config import Settings
 from ..enums import FilerStatus, ReasonCode, ReportStatus
-from fastapi.responses import JSONResponse
-
 from ..leads import LeadDirectory
 from ..models import Filer, Report
 from ..services import (
@@ -21,7 +20,14 @@ from ..services import (
     expire_due_reports,
     extend_protection,
 )
-from .deps import TenantContext, get_lead_directory, get_now, get_session, get_settings, tenant_context
+from .deps import (
+    TenantContext,
+    get_lead_directory,
+    get_now,
+    get_session,
+    get_settings,
+    tenant_context,
+)
 from .schemas import (
     DecisionView,
     ExpireView,
@@ -273,6 +279,7 @@ def create_rule_version(
         extension_days=payload.extension_days,
         effective_from=payload.effective_from,
         created_by=ctx.actor_id,
+        reward_rule_ref=payload.reward_rule_ref,
     )
     return RuleVersionView(
         id=version.id,
@@ -280,6 +287,7 @@ def create_rule_version(
         protection_days=version.protection_days,
         extension_days=version.extension_days,
         effective_from=version.effective_from,
+        reward_rule_ref=version.reward_rule_ref,
     )
 
 

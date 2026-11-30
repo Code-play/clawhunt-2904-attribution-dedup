@@ -48,7 +48,7 @@ refattr-expire --now 2026-12-01T00:00:00Z   # 每日到期任务（可指定时�
 ## 四、关键实现说明
 
 1. 事务与并发：判定全程在调用方的事务内完成；先按 uscc、归一化企业名、手机号哈希查 active keys，再在同一事务写入全部 keys。部分唯一索引（`WHERE is_active AND deleted_at IS NULL`）是并发下的唯一仲裁点，服务层只负责把唯一约束冲突转成 `rejected_duplicate`。keys 的写入顺序固定，两个并发事务不会互相死锁。
-2. 规则版本锁定：受理时取该租户当时生效的 `ref_rule_version` 行并把它记在报备单上；`protection_until = 受理时间 + 该版本 protection_days`（默认 90）。之后发布新版本不会移动已受理的保护期，延长天数也从锁定版本读取（用例中验证了 30→45 的差异）。
+2. 规则版本锁定：受理时取该租户当时生效的 `ref_rule_version` 行并把它记在报备单上；`protection_until = 受理时间 + 该版本 protection_days`（默认 90）。之后发布新版本不会移动已受理的保护期，延长天数也从锁定版本读取（用例中验证了 30→45 的差异）。版本行另带 `reward_rule_ref` 字段记录该归属规则版本对应的公开奖励规则版本，使「与公开奖励规则一致」在每单上可追溯。
 3. 延长：`POST /reports/{id}/extend-protection`，要求 `has_signing_progress=true`，每单仅一次，按锁定版本 `extension_days`（默认 30）顺延，并写入 `ref_protection_extension` 审计行。
 4. 到期：`expire_due_reports` 只处理 accepted、窗口已过、未转化的报备，置 expired 并释放 keys；已 expired 不再处理，重复执行零变更。
 5. 保护期与转化：`converted_at` 非空的报备不参与到期，避免已转化客户被释放后重复分配。

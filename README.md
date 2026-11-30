@@ -126,9 +126,12 @@ CREATE UNIQUE INDEX ux_ref_prospect_key_active
 ### `ref_rule_version` - rule versions per tenant
 
 `version_no`, `protection_days` (default 90), `extension_days` (default 30),
-`effective_from`, `retired_at`, unique `(org_id, version_no)`. A tenant with no
-version yet gets version 1 with the deployment defaults on first use, written
-in the same transaction as the acceptance.
+`effective_from`, `retired_at`, `reward_rule_ref` (the published reward-rule
+version this attribution version is aligned with, filled by the operator),
+unique `(org_id, version_no)`. A tenant with no version yet gets version 1 with
+the deployment defaults on first use, written in the same transaction as the
+acceptance. Because the accepted report locks this row, "与公开奖励规则一致" is
+auditable per decision instead of depending on whichever rules are current later.
 
 ### `ref_filer` - channel partners and referrers
 

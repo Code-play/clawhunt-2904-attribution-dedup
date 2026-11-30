@@ -2,8 +2,8 @@ from .base import Base, TimestampMixin
 from .tables import (
     Filer,
     LeadStub,
-    ProtectionExtension,
     ProspectKey,
+    ProtectionExtension,
     Report,
     RuleVersion,
 )

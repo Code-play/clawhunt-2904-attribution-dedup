@@ -6,11 +6,11 @@ import uuid
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-from fastapi import Depends, Header, HTTPException, Request, status
+from fastapi import Header, HTTPException, Request, status
 from sqlalchemy.orm import Session
 
-from ..config import Settings, utcnow
-from ..leads import LeadDirectory, StubLeadDirectory
+from ..config import Settings
+from ..leads import LeadDirectory
 
 
 @dataclass(frozen=True)
@@ -88,7 +88,4 @@ __all__ = [
     "get_session",
     "get_now",
     "get_lead_directory",
-    "Depends",
-    "utcnow",
-    "StubLeadDirectory",
 ]
