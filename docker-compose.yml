@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: clawhunt-2904-db
+    environment:
+      POSTGRES_USER: refattr
+      POSTGRES_PASSWORD: refattr_local_dev
+      POSTGRES_DB: refattr
+    ports:
+      - "127.0.0.1:55434:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U refattr -d refattr"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - refattr_pgdata:/var/lib/postgresql/data
+
+volumes:
+  refattr_pgdata:

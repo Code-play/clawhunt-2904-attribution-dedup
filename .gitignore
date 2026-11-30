@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Local environment
+.env
+
+# Working copies kept out of the delivery (ticket-side notes and captures)
+_tmp/
+_tmp_*.txt
+
+# OS
+Thumbs.db
+.DS_Store
